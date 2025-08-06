@@ -1,0 +1,119 @@
+build a web application that is mediassist which is a voice based medicine reminder designed for elder people which has the features..
+1. Login Page
+    • Two separate logins:
+        ◦ Caretaker/Family Login – manages medicine, appointments, and routines.
+        ◦ Elder/Patient Login – receives voice prompts, sees reminders, and interacts via simple Yes/No buttons.
+2. Home Page (After Login)
+    • Displays all features in large square buttons with icons and titles.
+    • Emergency button stays red and always on top for quick access.
+    • Voice instructions guide the user after login.
+3. Voice-Based Medicine Reminder
+    • Caretaker sets:
+        ◦ Medicine name, color, dosage, and time.
+    • App gives voice reminder at set time:
+      “Please take Paracetamol, blue color tablet now.”
+    • After 5 minutes, it asks:
+      “Did you take the tablet?” – shows Yes / No.
+    • Response is saved to the Family Dashboard.
+4. Medicine Expiry Reminder
+    • Two ways to add expiry:
+        ◦ Caretaker manually enters the expiry date.
+    • App alerts before expiry to avoid using unsafe medicine.
+5. Doctor Appointment Tracker
+    • Caretaker sets doctor visit date.
+    • Reminders:
+        ◦ Day before the appointment.
+        ◦ On the day.
+        ◦ Night after appointment:
+          “Did you visit the doctor today?” – shows Yes / No.
+    • Responses saved in Family Dashboard.
+6. Emergency Contact Button
+    • A large red button.
+    • On single tap:
+        ◦ Calls Caretaker and Ambulance.
+    • Helps in case of falls or breathing issues.
+7. Health Tips Section
+    • Daily tips like:
+      “Today’s tip: Add fruits to your breakfast for better digestion.”
+    • Includes:
+        ◦ Easy home exercises.
+        ◦ Nutrition-rich food suggestions.
+        ◦ Drink water, Go for a walk, Stretch, Take rest, etc.
+
+
+ Patient Login
+
+1. Medicine Reminder Page 
+🖼️ Interface Layout:
+✅ Top Bar:
+    • Title: “Today’s Medicines”
+✅ Main Section (Card View per Medicine):
+Each medicine reminder shown as a square card:
+🕗 08:00 AM  
+💊 Paracetamol  
+🔵 Blue Color  
+📌 Status: [✅ Taken]
+    • The status buttons (Yes/No) should be big and easy to tap.
+    • After 5 minutes of missed time, a popup or prompt shows:
+“Did you take your 8 AM medicine (Paracetamol)?”
+    • Once tapped, the answer is saved and updated in family access dashboard.
+
+2. Medicine Expiry Reminder Page
+✅ Top Bar:
+    • Title: “Expiry Tracker”
+✅ Main Section (Square Cards per Medicine):
+Each card shows:
+💊 Paracetamol  
+📅 Expiry: 05-Aug-2025  
+⚠️ Status: [Safe / Expiring Soon / Expired]
+    • Cards change color based on status:
+        ◦ ✅ Green – more than 15 days left
+        ◦ 🟡 Yellow – 7 to 15 days left
+        ◦ 🔴 Red – Less than 7 days or expired
+3. Doctor Appointment Tracking Page
+✅ Top Bar:
+    • Title: “Doctor Visits”
+✅ Upcoming Appointments Section (Card format):
+Each square card shows:
+🏥 Dr. Suresh (Cardiologist)  
+📆 Date: 03-Aug-2025  
+🕑 Time: 10:30 AM  
+📍 Hospital: Rainbow Clinic
+4. Health Tips Section
+✅ Top Bar:
+    • Title: “Daily Health Tips”
+Use category icons on top of each card:
+(🍎 for food, 💪 for exercise, 💧 for hydration)
+✅ Health Tip Cards (Square with rounded edges):
+Each card includes:
+🧘‍♀️ Stretch for 5 mins after waking up  
+ Eat a fruit before 10 AM  
+‍♂️ Walk 15 mins in the evening  
+ Drink 8 glasses of water today
+
+
+5. Family Access Dashboard
+(This page is mostly for display, so the patient knows their family is informed.)
+
+
+
+Caretaker Home Page (Dashboard)
+✅ Top Bar:
+    • 👤 Caretaker’s name: “Hi, Ramesh!”
+    • 🏥 Profile icon or settings icon at the corner.
+    • App logo with "MediAssist – Care Panel"
+✅ Main Dashboard Cards (Grid View):
+Each card is clickable and square with rounded edges, soft green background (#c2e9bf) like patient app:
+    1. 📋 Medicine Reminders
+        ◦ “Set medicine time & instructions”
+    2. 📅 Appointment Scheduler
+        ◦ “Schedule & manage doctor visits”
+    3. 💊 Expiry Manager
+        ◦ “Upload or update medicine info”
+    4. 👁️‍🗨️ Patient Health Log
+        ◦ “See if tablets taken or skipped”
+    5. 🚨 Emergency Calls History
+        ◦ “See recent emergency taps”
+
+use a green theme..also include a create account option if they dont have one..
+use html,css,js,react.js, mostly and backend is flask,database should be sqllite,sqlalchemy,firebase for cluod messaging,google text to voice api for voice reminders..
