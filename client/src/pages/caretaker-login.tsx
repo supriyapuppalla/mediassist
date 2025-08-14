@@ -25,6 +25,7 @@ export default function CaretakerLogin() {
     onSuccess: (user) => {
       if (user.userType === "caretaker") {
         login(user);
+        navigate("/caretaker-dashboard");
       } else {
         toast({
           title: "Error",

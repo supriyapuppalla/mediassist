@@ -1,0 +1,1074 @@
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>MediAssist - Voice-Based Medicine Reminder</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    colors: {
+                        'primary-green': '#4CAF50',
+                        'card-green': '#c2e9bf',
+                        'emergency-red': '#F44336',
+                        'warning-yellow': '#FFC107',
+                        'text-dark': '#2E2E2E'
+                    },
+                    fontFamily: {
+                        'inter': ['Inter', 'sans-serif']
+                    },
+                    fontSize: {
+                        'elderly-base': '18px',
+                        'elderly-lg': '20px',
+                        'elderly-xl': '24px',
+                        'elderly-2xl': '28px'
+                    }
+                }
+            }
+        };
+    </script>
+</head>
+<body class="font-inter bg-gray-50 text-text-dark">
+
+<!-- @COMPONENT: LoginSelection -->
+<div id="loginSelection" class="min-h-screen flex flex-col items-center justify-center p-6 bg-gradient-to-b from-primary-green to-green-600">
+    <div class="text-center mb-12">
+        <div class="bg-white p-6 rounded-full inline-block mb-4 shadow-lg">
+            <i class="fas fa-heartbeat text-6xl text-primary-green"></i>
+        </div>
+        <h1 class="text-4xl font-bold text-white mb-2">MediAssist</h1>
+        <p class="text-xl text-green-100">Voice-Based Medicine Reminder</p>
+    </div>
+
+    <div class="w-full max-w-md space-y-6">
+        <!-- Patient Login Button -->
+        <button onclick="showPatientLogin()" class="w-full bg-white hover:bg-gray-50 rounded-2xl p-8 shadow-lg transition-all duration-200 transform hover:scale-105">
+            <div class="flex items-center justify-center space-x-4">
+                <i class="fas fa-user-plus text-4xl text-primary-green"></i>
+                <div class="text-left">
+                    <h3 class="text-elderly-xl font-semibold text-text-dark">Patient Login</h3>
+                    <p class="text-elderly-base text-gray-600">For medicine reminders</p>
+                </div>
+            </div>
+        </button>
+
+        <!-- Caretaker Login Button -->
+        <button onclick="showCaretakerLogin()" class="w-full bg-white hover:bg-gray-50 rounded-2xl p-8 shadow-lg transition-all duration-200 transform hover:scale-105">
+            <div class="flex items-center justify-center space-x-4">
+                <i class="fas fa-user-md text-4xl text-blue-600"></i>
+                <div class="text-left">
+                    <h3 class="text-elderly-xl font-semibold text-text-dark">Caretaker Login</h3>
+                    <p class="text-elderly-base text-gray-600">Manage medicines & appointments</p>
+                </div>
+            </div>
+        </button>
+
+        <div class="text-center mt-8">
+            <p class="text-green-100 text-elderly-base">Don't have an account?</p>
+            <button onclick="showCreateAccount()" class="text-white font-semibold text-elderly-lg hover:underline mt-2">
+                Create New Account
+            </button>
+        </div>
+    </div>
+</div>
+<!-- @END_COMPONENT: LoginSelection -->
+
+<!-- @COMPONENT: PatientLogin -->
+<div id="patientLogin" class="hidden min-h-screen flex flex-col items-center justify-center p-6 bg-gradient-to-b from-primary-green to-green-600">
+    <div class="w-full max-w-md">
+        <button onclick="showLoginSelection()" class="mb-6 text-white hover:text-green-100">
+            <i class="fas fa-arrow-left text-elderly-xl mr-2"></i>
+            <span class="text-elderly-lg">Back</span>
+        </button>
+        
+        <div class="bg-white rounded-3xl p-8 shadow-2xl">
+            <div class="text-center mb-8">
+                <div class="bg-primary-green p-4 rounded-full inline-block mb-4">
+                    <i class="fas fa-user text-3xl text-white"></i>
+                </div>
+                <h2 class="text-elderly-2xl font-bold text-text-dark">Patient Login</h2>
+                <p class="text-elderly-base text-gray-600 mt-2">Welcome back! Please sign in</p>
+            </div>
+
+            <form class="space-y-6">
+                <!-- @STATE: patientId:string = "" -->
+                <div>
+                    <label class="block text-elderly-lg font-medium text-text-dark mb-3">Patient ID</label>
+                    <input type="text" data-bind="patientId" class="w-full p-4 text-elderly-lg border-2 border-gray-300 rounded-xl focus:border-primary-green focus:ring focus:ring-green-200 focus:ring-opacity-50" placeholder="Enter your patient ID">
+                </div>
+
+                <!-- @STATE: patientPassword:string = "" -->
+                <div>
+                    <label class="block text-elderly-lg font-medium text-text-dark mb-3">Password</label>
+                    <input type="password" data-bind="patientPassword" class="w-full p-4 text-elderly-lg border-2 border-gray-300 rounded-xl focus:border-primary-green focus:ring focus:ring-green-200 focus:ring-opacity-50" placeholder="Enter your password">
+                </div>
+
+                <button type="button" onclick="patientDashboard()" data-event="click:handlePatientLogin" class="w-full bg-primary-green hover:bg-green-600 text-white text-elderly-xl font-semibold py-4 px-6 rounded-xl transition-colors duration-200 mt-8">
+                    Sign In
+                </button>
+            </form>
+        </div>
+    </div>
+</div>
+<!-- @END_COMPONENT: PatientLogin -->
+
+<!-- @COMPONENT: CaretakerLogin -->
+<div id="caretakerLogin" class="hidden min-h-screen flex flex-col items-center justify-center p-6 bg-gradient-to-b from-blue-600 to-blue-800">
+    <div class="w-full max-w-md">
+        <button onclick="showLoginSelection()" class="mb-6 text-white hover:text-blue-100">
+            <i class="fas fa-arrow-left text-elderly-xl mr-2"></i>
+            <span class="text-elderly-lg">Back</span>
+        </button>
+        
+        <div class="bg-white rounded-3xl p-8 shadow-2xl">
+            <div class="text-center mb-8">
+                <div class="bg-blue-600 p-4 rounded-full inline-block mb-4">
+                    <i class="fas fa-user-md text-3xl text-white"></i>
+                </div>
+                <h2 class="text-elderly-2xl font-bold text-text-dark">Caretaker Login</h2>
+                <p class="text-elderly-base text-gray-600 mt-2">Manage patient care</p>
+            </div>
+
+            <form class="space-y-6">
+                <!-- @STATE: caretakerEmail:string = "" -->
+                <div>
+                    <label class="block text-elderly-lg font-medium text-text-dark mb-3">Email</label>
+                    <input type="email" data-bind="caretakerEmail" class="w-full p-4 text-elderly-lg border-2 border-gray-300 rounded-xl focus:border-blue-600 focus:ring focus:ring-blue-200 focus:ring-opacity-50" placeholder="Enter your email">
+                </div>
+
+                <!-- @STATE: caretakerPassword:string = "" -->
+                <div>
+                    <label class="block text-elderly-lg font-medium text-text-dark mb-3">Password</label>
+                    <input type="password" data-bind="caretakerPassword" class="w-full p-4 text-elderly-lg border-2 border-gray-300 rounded-xl focus:border-blue-600 focus:ring focus:ring-blue-200 focus:ring-opacity-50" placeholder="Enter your password">
+                </div>
+
+                <button type="button" onclick="caretakerDashboard()" data-event="click:handleCaretakerLogin" class="w-full bg-blue-600 hover:bg-blue-700 text-white text-elderly-xl font-semibold py-4 px-6 rounded-xl transition-colors duration-200 mt-8">
+                    Sign In
+                </button>
+            </form>
+        </div>
+    </div>
+</div>
+<!-- @END_COMPONENT: CaretakerLogin -->
+
+<!-- @COMPONENT: CreateAccount -->
+<div id="createAccount" class="hidden min-h-screen flex flex-col items-center justify-center p-6 bg-gradient-to-b from-purple-600 to-purple-800">
+    <div class="w-full max-w-md">
+        <button onclick="showLoginSelection()" class="mb-6 text-white hover:text-purple-100">
+            <i class="fas fa-arrow-left text-elderly-xl mr-2"></i>
+            <span class="text-elderly-lg">Back</span>
+        </button>
+        
+        <div class="bg-white rounded-3xl p-8 shadow-2xl">
+            <div class="text-center mb-8">
+                <div class="bg-purple-600 p-4 rounded-full inline-block mb-4">
+                    <i class="fas fa-user-plus text-3xl text-white"></i>
+                </div>
+                <h2 class="text-elderly-2xl font-bold text-text-dark">Create Account</h2>
+                <p class="text-elderly-base text-gray-600 mt-2">Join MediAssist today</p>
+            </div>
+
+            <form class="space-y-6">
+                <!-- @STATE: accountType:string = "" -->
+                <div>
+                    <label class="block text-elderly-lg font-medium text-text-dark mb-3">Account Type</label>
+                    <select data-bind="accountType" class="w-full p-4 text-elderly-lg border-2 border-gray-300 rounded-xl focus:border-purple-600 focus:ring focus:ring-purple-200 focus:ring-opacity-50">
+                        <option value="">Select account type</option>
+                        <option value="patient">Patient</option>
+                        <option value="caretaker">Caretaker/Family Member</option>
+                    </select>
+                </div>
+
+                <!-- @STATE: fullName:string = "" -->
+                <div>
+                    <label class="block text-elderly-lg font-medium text-text-dark mb-3">Full Name</label>
+                    <input type="text" data-bind="fullName" class="w-full p-4 text-elderly-lg border-2 border-gray-300 rounded-xl focus:border-purple-600 focus:ring focus:ring-purple-200 focus:ring-opacity-50" placeholder="Enter your full name">
+                </div>
+
+                <!-- @STATE: email:string = "" -->
+                <div>
+                    <label class="block text-elderly-lg font-medium text-text-dark mb-3">Email</label>
+                    <input type="email" data-bind="email" class="w-full p-4 text-elderly-lg border-2 border-gray-300 rounded-xl focus:border-purple-600 focus:ring focus:ring-purple-200 focus:ring-opacity-50" placeholder="Enter your email">
+                </div>
+
+                <!-- @STATE: phone:string = "" -->
+                <div>
+                    <label class="block text-elderly-lg font-medium text-text-dark mb-3">Phone Number</label>
+                    <input type="tel" data-bind="phone" class="w-full p-4 text-elderly-lg border-2 border-gray-300 rounded-xl focus:border-purple-600 focus:ring focus:ring-purple-200 focus:ring-opacity-50" placeholder="Enter your phone number">
+                </div>
+
+                <button type="button" data-event="click:handleCreateAccount" class="w-full bg-purple-600 hover:bg-purple-700 text-white text-elderly-xl font-semibold py-4 px-6 rounded-xl transition-colors duration-200 mt-8">
+                    Create Account
+                </button>
+            </form>
+        </div>
+    </div>
+</div>
+<!-- @END_COMPONENT: CreateAccount -->
+
+<!-- @COMPONENT: PatientDashboard -->
+<div id="patientDashboard" class="hidden min-h-screen bg-gray-50">
+    <!-- Emergency Button - Always Visible -->
+    <div class="fixed top-4 right-4 z-50">
+        <button data-event="click:handleEmergencyCall" class="bg-emergency-red hover:bg-red-600 text-white p-4 rounded-full shadow-lg pulse-animation">
+            <i class="fas fa-phone text-2xl"></i>
+        </button>
+    </div>
+
+    <!-- Header -->
+    <header class="bg-white shadow-sm p-4">
+        <div class="flex items-center justify-between">
+            <div class="flex items-center space-x-3">
+                <i class="fas fa-heartbeat text-2xl text-primary-green"></i>
+                <h1 class="text-elderly-2xl font-bold text-text-dark">MediAssist</h1>
+            </div>
+            <div class="flex items-center space-x-4">
+                <!-- @FUNCTIONALITY: Voice status indicator should show when voice is active -->
+                <div class="flex items-center space-x-2 bg-green-100 px-3 py-2 rounded-full">
+                    <i class="fas fa-volume-up text-primary-green"></i>
+                    <span class="text-elderly-base text-primary-green">Voice On</span>
+                </div>
+                <button onclick="showLoginSelection()" class="text-gray-600 hover:text-text-dark">
+                    <i class="fas fa-sign-out-alt text-elderly-xl"></i>
+                </button>
+            </div>
+        </div>
+    </header>
+
+    <!-- Welcome Message -->
+    <div class="p-6">
+        <div class="bg-card-green rounded-2xl p-6 mb-6">
+            <h2 class="text-elderly-2xl font-semibold text-text-dark mb-2" data-bind="patient.name">Welcome, John!</h2>
+            <p class="text-elderly-lg text-gray-700">Let me help you with your medicines today.</p>
+        </div>
+
+        <!-- Main Dashboard Cards -->
+        <div class="grid grid-cols-1 md:grid-cols-2 gap-6 max-w-4xl">
+            <!-- Medicine Reminders Card -->
+            <button onclick="showMedicineReminders()" class="bg-white hover:bg-gray-50 rounded-2xl p-8 shadow-lg transition-all duration-200 transform hover:scale-105 text-left">
+                <div class="flex items-center space-x-4 mb-4">
+                    <div class="bg-primary-green p-4 rounded-2xl">
+                        <i class="fas fa-pills text-3xl text-white"></i>
+                    </div>
+                    <div>
+                        <h3 class="text-elderly-xl font-semibold text-text-dark">Medicine Reminders</h3>
+                        <p class="text-elderly-base text-gray-600">Today's medicines</p>
+                    </div>
+                </div>
+                <!-- @STATE: medicinesDueCount:number = 0 -->
+                <div class="bg-red-100 p-3 rounded-xl">
+                    <span class="text-elderly-lg font-medium text-red-800" data-bind="medicinesDueCount">3 medicines due</span>
+                </div>
+            </button>
+
+            <!-- Medicine Expiry Card -->
+            <button onclick="showExpiryTracker()" class="bg-white hover:bg-gray-50 rounded-2xl p-8 shadow-lg transition-all duration-200 transform hover:scale-105 text-left">
+                <div class="flex items-center space-x-4 mb-4">
+                    <div class="bg-warning-yellow p-4 rounded-2xl">
+                        <i class="fas fa-calendar-alt text-3xl text-white"></i>
+                    </div>
+                    <div>
+                        <h3 class="text-elderly-xl font-semibold text-text-dark">Medicine Expiry</h3>
+                        <p class="text-elderly-base text-gray-600">Check expiry dates</p>
+                    </div>
+                </div>
+                <!-- @STATE: expiringMedicinesCount:number = 0 -->
+                <div class="bg-yellow-100 p-3 rounded-xl">
+                    <span class="text-elderly-lg font-medium text-yellow-800" data-bind="expiringMedicinesCount">1 expiring soon</span>
+                </div>
+            </button>
+
+            <!-- Doctor Appointments Card -->
+            <button onclick="showAppointments()" class="bg-white hover:bg-gray-50 rounded-2xl p-8 shadow-lg transition-all duration-200 transform hover:scale-105 text-left">
+                <div class="flex items-center space-x-4 mb-4">
+                    <div class="bg-blue-600 p-4 rounded-2xl">
+                        <i class="fas fa-stethoscope text-3xl text-white"></i>
+                    </div>
+                    <div>
+                        <h3 class="text-elderly-xl font-semibold text-text-dark">Doctor Visits</h3>
+                        <p class="text-elderly-base text-gray-600">Upcoming appointments</p>
+                    </div>
+                </div>
+                <!-- @STATE: upcomingAppointmentsCount:number = 0 -->
+                <div class="bg-blue-100 p-3 rounded-xl">
+                    <span class="text-elderly-lg font-medium text-blue-800" data-bind="upcomingAppointmentsCount">Next: Tomorrow</span>
+                </div>
+            </button>
+
+            <!-- Health Tips Card -->
+            <button onclick="showHealthTips()" class="bg-white hover:bg-gray-50 rounded-2xl p-8 shadow-lg transition-all duration-200 transform hover:scale-105 text-left">
+                <div class="flex items-center space-x-4 mb-4">
+                    <div class="bg-purple-600 p-4 rounded-2xl">
+                        <i class="fas fa-lightbulb text-3xl text-white"></i>
+                    </div>
+                    <div>
+                        <h3 class="text-elderly-xl font-semibold text-text-dark">Daily Health Tips</h3>
+                        <p class="text-elderly-base text-gray-600">Stay healthy</p>
+                    </div>
+                </div>
+                <div class="bg-purple-100 p-3 rounded-xl">
+                    <span class="text-elderly-lg font-medium text-purple-800">Today's tip ready</span>
+                </div>
+            </button>
+        </div>
+    </div>
+</div>
+<!-- @END_COMPONENT: PatientDashboard -->
+
+<!-- @COMPONENT: MedicineReminders -->
+<div id="medicineReminders" class="hidden min-h-screen bg-gray-50">
+    <!-- Header -->
+    <header class="bg-white shadow-sm p-4">
+        <div class="flex items-center justify-between">
+            <div class="flex items-center space-x-3">
+                <button onclick="patientDashboard()" class="text-gray-600 hover:text-text-dark mr-2">
+                    <i class="fas fa-arrow-left text-elderly-xl"></i>
+                </button>
+                <h1 class="text-elderly-2xl font-bold text-text-dark">Today's Medicines</h1>
+            </div>
+            <div class="bg-green-100 px-4 py-2 rounded-full">
+                <span class="text-elderly-base text-primary-green font-medium" data-bind="currentDate">March 15, 2024</span>
+            </div>
+        </div>
+    </header>
+
+    <div class="p-6">
+        <!-- @MAP: medicines.map(medicine => ( -->
+        <div class="space-y-6 max-w-4xl">
+            <!-- Medicine Card 1 -->
+            <div class="bg-white rounded-2xl p-6 shadow-lg border-l-4 border-primary-green">
+                <div class="flex items-center justify-between mb-4">
+                    <div class="flex items-center space-x-4">
+                        <div class="bg-primary-green p-3 rounded-2xl">
+                            <i class="fas fa-clock text-2xl text-white"></i>
+                        </div>
+                        <div>
+                            <h3 class="text-elderly-2xl font-bold text-text-dark" data-bind="medicine.time">08:00 AM</h3>
+                            <p class="text-elderly-lg text-gray-600" data-bind="medicine.name">Paracetamol</p>
+                        </div>
+                    </div>
+                    <div class="text-right">
+                        <div class="flex items-center space-x-2 mb-2">
+                            <div class="w-4 h-4 bg-blue-500 rounded-full" data-bind="medicine.color"></div>
+                            <span class="text-elderly-lg text-gray-600" data-bind="medicine.colorName">Blue Color</span>
+                        </div>
+                        <span class="text-elderly-base text-gray-500" data-bind="medicine.dosage">1 tablet</span>
+                    </div>
+                </div>
+                
+                <!-- Status Section -->
+                <div class="border-t pt-4">
+                    <!-- @STATE: medicineStatus:string = "pending" -->
+                    <div class="flex items-center justify-between">
+                        <span class="text-elderly-lg font-medium text-text-dark">Did you take this medicine?</span>
+                        <div class="flex space-x-4">
+                            <button data-event="click:markMedicineTaken" class="bg-primary-green hover:bg-green-600 text-white px-8 py-3 rounded-xl text-elderly-lg font-semibold">
+                                ✓ Yes
+                            </button>
+                            <button data-event="click:markMedicineSkipped" class="bg-gray-300 hover:bg-gray-400 text-text-dark px-8 py-3 rounded-xl text-elderly-lg font-semibold">
+                                ✗ No
+                            </button>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Medicine Card 2 -->
+            <div class="bg-white rounded-2xl p-6 shadow-lg border-l-4 border-warning-yellow">
+                <div class="flex items-center justify-between mb-4">
+                    <div class="flex items-center space-x-4">
+                        <div class="bg-warning-yellow p-3 rounded-2xl">
+                            <i class="fas fa-clock text-2xl text-white"></i>
+                        </div>
+                        <div>
+                            <h3 class="text-elderly-2xl font-bold text-text-dark">12:00 PM</h3>
+                            <p class="text-elderly-lg text-gray-600">Vitamin D</p>
+                        </div>
+                    </div>
+                    <div class="text-right">
+                        <div class="flex items-center space-x-2 mb-2">
+                            <div class="w-4 h-4 bg-yellow-400 rounded-full"></div>
+                            <span class="text-elderly-lg text-gray-600">Yellow Color</span>
+                        </div>
+                        <span class="text-elderly-base text-gray-500">1 capsule</span>
+                    </div>
+                </div>
+                
+                <div class="border-t pt-4">
+                    <div class="bg-yellow-100 p-4 rounded-xl text-center">
+                        <span class="text-elderly-lg font-medium text-yellow-800">Upcoming in 2 hours</span>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Medicine Card 3 - Taken -->
+            <div class="bg-white rounded-2xl p-6 shadow-lg border-l-4 border-gray-300 opacity-75">
+                <div class="flex items-center justify-between mb-4">
+                    <div class="flex items-center space-x-4">
+                        <div class="bg-gray-400 p-3 rounded-2xl">
+                            <i class="fas fa-check text-2xl text-white"></i>
+                        </div>
+                        <div>
+                            <h3 class="text-elderly-2xl font-bold text-text-dark">06:00 AM</h3>
+                            <p class="text-elderly-lg text-gray-600">Blood Pressure Medicine</p>
+                        </div>
+                    </div>
+                    <div class="text-right">
+                        <div class="flex items-center space-x-2 mb-2">
+                            <div class="w-4 h-4 bg-white border-2 border-gray-400 rounded-full"></div>
+                            <span class="text-elderly-lg text-gray-600">White Color</span>
+                        </div>
+                        <span class="text-elderly-base text-gray-500">1 tablet</span>
+                    </div>
+                </div>
+                
+                <div class="border-t pt-4">
+                    <div class="bg-green-100 p-4 rounded-xl text-center">
+                        <span class="text-elderly-lg font-medium text-primary-green">✓ Taken at 06:05 AM</span>
+                    </div>
+                </div>
+            </div>
+        </div>
+        <!-- @END_MAP )) -->
+    </div>
+</div>
+<!-- @END_COMPONENT: MedicineReminders -->
+
+<!-- @COMPONENT: ExpiryTracker -->
+<div id="expiryTracker" class="hidden min-h-screen bg-gray-50">
+    <!-- Header -->
+    <header class="bg-white shadow-sm p-4">
+        <div class="flex items-center justify-between">
+            <div class="flex items-center space-x-3">
+                <button onclick="patientDashboard()" class="text-gray-600 hover:text-text-dark mr-2">
+                    <i class="fas fa-arrow-left text-elderly-xl"></i>
+                </button>
+                <h1 class="text-elderly-2xl font-bold text-text-dark">Medicine Expiry Tracker</h1>
+            </div>
+        </div>
+    </header>
+
+    <div class="p-6">
+        <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
+            <!-- @MAP: medicines.map(medicine => ( -->
+            <!-- Safe Medicine -->
+            <div class="bg-white rounded-2xl p-6 shadow-lg border-l-4 border-primary-green">
+                <div class="flex items-center justify-between mb-4">
+                    <i class="fas fa-pills text-3xl text-primary-green"></i>
+                    <div class="bg-green-100 px-3 py-1 rounded-full">
+                        <span class="text-elderly-base font-medium text-primary-green">Safe</span>
+                    </div>
+                </div>
+                <h3 class="text-elderly-xl font-bold text-text-dark mb-2" data-bind="medicine.name">Paracetamol</h3>
+                <p class="text-elderly-lg text-gray-600 mb-2" data-bind="medicine.expiry">Expiry: 05-Aug-2025</p>
+                <p class="text-elderly-base text-primary-green font-medium" data-bind="medicine.daysLeft">45 days remaining</p>
+            </div>
+
+            <!-- Expiring Soon -->
+            <div class="bg-white rounded-2xl p-6 shadow-lg border-l-4 border-warning-yellow">
+                <div class="flex items-center justify-between mb-4">
+                    <i class="fas fa-pills text-3xl text-warning-yellow"></i>
+                    <div class="bg-yellow-100 px-3 py-1 rounded-full">
+                        <span class="text-elderly-base font-medium text-yellow-800">Expiring Soon</span>
+                    </div>
+                </div>
+                <h3 class="text-elderly-xl font-bold text-text-dark mb-2">Vitamin D</h3>
+                <p class="text-elderly-lg text-gray-600 mb-2">Expiry: 25-Mar-2024</p>
+                <p class="text-elderly-base text-yellow-800 font-medium">10 days remaining</p>
+            </div>
+
+            <!-- Expired -->
+            <div class="bg-white rounded-2xl p-6 shadow-lg border-l-4 border-emergency-red">
+                <div class="flex items-center justify-between mb-4">
+                    <i class="fas fa-pills text-3xl text-emergency-red"></i>
+                    <div class="bg-red-100 px-3 py-1 rounded-full">
+                        <span class="text-elderly-base font-medium text-red-800">Expired</span>
+                    </div>
+                </div>
+                <h3 class="text-elderly-xl font-bold text-text-dark mb-2">Cough Syrup</h3>
+                <p class="text-elderly-lg text-gray-600 mb-2">Expiry: 10-Mar-2024</p>
+                <p class="text-elderly-base text-red-800 font-medium">Expired 5 days ago</p>
+                <div class="mt-4">
+                    <button class="w-full bg-emergency-red hover:bg-red-600 text-white py-2 px-4 rounded-xl text-elderly-base font-semibold">
+                        Do Not Use
+                    </button>
+                </div>
+            </div>
+            <!-- @END_MAP )) -->
+        </div>
+    </div>
+</div>
+<!-- @END_COMPONENT: ExpiryTracker -->
+
+<!-- @COMPONENT: Appointments -->
+<div id="appointments" class="hidden min-h-screen bg-gray-50">
+    <!-- Header -->
+    <header class="bg-white shadow-sm p-4">
+        <div class="flex items-center justify-between">
+            <div class="flex items-center space-x-3">
+                <button onclick="patientDashboard()" class="text-gray-600 hover:text-text-dark mr-2">
+                    <i class="fas fa-arrow-left text-elderly-xl"></i>
+                </button>
+                <h1 class="text-elderly-2xl font-bold text-text-dark">Doctor Visits</h1>
+            </div>
+        </div>
+    </header>
+
+    <div class="p-6">
+        <div class="space-y-6 max-w-4xl">
+            <!-- @MAP: appointments.map(appointment => ( -->
+            <!-- Upcoming Appointment -->
+            <div class="bg-white rounded-2xl p-6 shadow-lg border-l-4 border-blue-600">
+                <div class="flex items-center justify-between mb-4">
+                    <div class="flex items-center space-x-4">
+                        <div class="bg-blue-600 p-3 rounded-2xl">
+                            <i class="fas fa-stethoscope text-2xl text-white"></i>
+                        </div>
+                        <div>
+                            <h3 class="text-elderly-2xl font-bold text-text-dark" data-bind="appointment.doctor">Dr. Suresh</h3>
+                            <p class="text-elderly-lg text-gray-600" data-bind="appointment.specialty">Cardiologist</p>
+                        </div>
+                    </div>
+                    <div class="bg-blue-100 px-4 py-2 rounded-full">
+                        <span class="text-elderly-base font-medium text-blue-800">Tomorrow</span>
+                    </div>
+                </div>
+                
+                <div class="grid grid-cols-2 gap-4 mb-4">
+                    <div>
+                        <p class="text-elderly-base text-gray-500 mb-1">Date</p>
+                        <p class="text-elderly-lg font-medium text-text-dark" data-bind="appointment.date">03-Aug-2024</p>
+                    </div>
+                    <div>
+                        <p class="text-elderly-base text-gray-500 mb-1">Time</p>
+                        <p class="text-elderly-lg font-medium text-text-dark" data-bind="appointment.time">10:30 AM</p>
+                    </div>
+                </div>
+                
+                <div class="mb-4">
+                    <p class="text-elderly-base text-gray-500 mb-1">Hospital</p>
+                    <p class="text-elderly-lg font-medium text-text-dark" data-bind="appointment.hospital">Rainbow Clinic</p>
+                </div>
+
+                <div class="flex space-x-4">
+                    <button class="flex-1 bg-blue-600 hover:bg-blue-700 text-white py-3 px-6 rounded-xl text-elderly-lg font-semibold">
+                        <i class="fas fa-phone mr-2"></i>Call Clinic
+                    </button>
+                    <button class="flex-1 bg-gray-200 hover:bg-gray-300 text-text-dark py-3 px-6 rounded-xl text-elderly-lg font-semibold">
+                        <i class="fas fa-map-marker-alt mr-2"></i>Directions
+                    </button>
+                </div>
+            </div>
+
+            <!-- Past Appointment -->
+            <div class="bg-white rounded-2xl p-6 shadow-lg border-l-4 border-gray-300 opacity-75">
+                <div class="flex items-center justify-between mb-4">
+                    <div class="flex items-center space-x-4">
+                        <div class="bg-gray-400 p-3 rounded-2xl">
+                            <i class="fas fa-check text-2xl text-white"></i>
+                        </div>
+                        <div>
+                            <h3 class="text-elderly-2xl font-bold text-text-dark">Dr. Priya</h3>
+                            <p class="text-elderly-lg text-gray-600">General Medicine</p>
+                        </div>
+                    </div>
+                    <div class="bg-green-100 px-4 py-2 rounded-full">
+                        <span class="text-elderly-base font-medium text-primary-green">Completed</span>
+                    </div>
+                </div>
+                
+                <div class="grid grid-cols-2 gap-4 mb-4">
+                    <div>
+                        <p class="text-elderly-base text-gray-500 mb-1">Date</p>
+                        <p class="text-elderly-lg font-medium text-text-dark">28-Feb-2024</p>
+                    </div>
+                    <div>
+                        <p class="text-elderly-base text-gray-500 mb-1">Time</p>
+                        <p class="text-elderly-lg font-medium text-text-dark">02:00 PM</p>
+                    </div>
+                </div>
+                
+                <div class="bg-green-100 p-4 rounded-xl text-center">
+                    <span class="text-elderly-lg font-medium text-primary-green">✓ Visit Completed</span>
+                </div>
+            </div>
+            <!-- @END_MAP )) -->
+        </div>
+    </div>
+</div>
+<!-- @END_COMPONENT: Appointments -->
+
+<!-- @COMPONENT: HealthTips -->
+<div id="healthTips" class="hidden min-h-screen bg-gray-50">
+    <!-- Header -->
+    <header class="bg-white shadow-sm p-4">
+        <div class="flex items-center justify-between">
+            <div class="flex items-center space-x-3">
+                <button onclick="patientDashboard()" class="text-gray-600 hover:text-text-dark mr-2">
+                    <i class="fas fa-arrow-left text-elderly-xl"></i>
+                </button>
+                <h1 class="text-elderly-2xl font-bold text-text-dark">Daily Health Tips</h1>
+            </div>
+        </div>
+    </header>
+
+    <div class="p-6">
+        <div class="grid grid-cols-1 md:grid-cols-2 gap-6 max-w-6xl">
+            <!-- @MAP: healthTips.map(tip => ( -->
+            <!-- Exercise Tips -->
+            <div class="bg-white rounded-2xl p-6 shadow-lg">
+                <div class="flex items-center space-x-3 mb-4">
+                    <div class="bg-orange-500 p-3 rounded-2xl">
+                        <i class="fas fa-dumbbell text-2xl text-white"></i>
+                    </div>
+                    <h3 class="text-elderly-xl font-bold text-text-dark">Exercise</h3>
+                </div>
+                <p class="text-elderly-lg text-gray-700 mb-4" data-bind="tip.content">Stretch for 5 minutes after waking up to improve flexibility and reduce stiffness.</p>
+                <div class="bg-orange-100 p-3 rounded-xl">
+                    <span class="text-elderly-base font-medium text-orange-800">💪 Today's Goal: 5-minute stretch</span>
+                </div>
+            </div>
+
+            <!-- Nutrition Tips -->
+            <div class="bg-white rounded-2xl p-6 shadow-lg">
+                <div class="flex items-center space-x-3 mb-4">
+                    <div class="bg-green-500 p-3 rounded-2xl">
+                        <i class="fas fa-apple-alt text-2xl text-white"></i>
+                    </div>
+                    <h3 class="text-elderly-xl font-bold text-text-dark">Nutrition</h3>
+                </div>
+                <p class="text-elderly-lg text-gray-700 mb-4">Eat a fruit before 10 AM for better energy throughout the day and improved digestion.</p>
+                <div class="bg-green-100 p-3 rounded-xl">
+                    <span class="text-elderly-base font-medium text-green-800">🍎 Today's Goal: Morning fruit</span>
+                </div>
+            </div>
+
+            <!-- Hydration Tips -->
+            <div class="bg-white rounded-2xl p-6 shadow-lg">
+                <div class="flex items-center space-x-3 mb-4">
+                    <div class="bg-blue-500 p-3 rounded-2xl">
+                        <i class="fas fa-tint text-2xl text-white"></i>
+                    </div>
+                    <h3 class="text-elderly-xl font-bold text-text-dark">Hydration</h3>
+                </div>
+                <p class="text-elderly-lg text-gray-700 mb-4">Drink 8 glasses of water today to stay hydrated and maintain healthy kidney function.</p>
+                <div class="bg-blue-100 p-3 rounded-xl">
+                    <span class="text-elderly-base font-medium text-blue-800">💧 Today's Goal: 8 glasses</span>
+                </div>
+            </div>
+
+            <!-- Activity Tips -->
+            <div class="bg-white rounded-2xl p-6 shadow-lg">
+                <div class="flex items-center space-x-3 mb-4">
+                    <div class="bg-purple-500 p-3 rounded-2xl">
+                        <i class="fas fa-walking text-2xl text-white"></i>
+                    </div>
+                    <h3 class="text-elderly-xl font-bold text-text-dark">Activity</h3>
+                </div>
+                <p class="text-elderly-lg text-gray-700 mb-4">Walk for 15 minutes in the evening to improve circulation and maintain cardiovascular health.</p>
+                <div class="bg-purple-100 p-3 rounded-xl">
+                    <span class="text-elderly-base font-medium text-purple-800">🚶‍♂️ Today's Goal: 15-minute walk</span>
+                </div>
+            </div>
+            <!-- @END_MAP )) -->
+        </div>
+    </div>
+</div>
+<!-- @END_COMPONENT: HealthTips -->
+
+<!-- @COMPONENT: CaretakerDashboard -->
+<div id="caretakerDashboard" class="hidden min-h-screen bg-gray-50">
+    <!-- Header -->
+    <header class="bg-white shadow-sm p-4">
+        <div class="flex items-center justify-between">
+            <div class="flex items-center space-x-3">
+                <i class="fas fa-heartbeat text-2xl text-blue-600"></i>
+                <div>
+                    <h1 class="text-elderly-2xl font-bold text-text-dark">MediAssist</h1>
+                    <p class="text-elderly-base text-gray-600">Care Panel</p>
+                </div>
+            </div>
+            <div class="flex items-center space-x-4">
+                <span class="text-elderly-lg font-medium text-text-dark" data-bind="caretaker.name">Hi, Ramesh!</span>
+                <button onclick="showLoginSelection()" class="text-gray-600 hover:text-text-dark">
+                    <i class="fas fa-sign-out-alt text-elderly-xl"></i>
+                </button>
+            </div>
+        </div>
+    </header>
+
+    <div class="p-6">
+        <!-- Patient Status Overview -->
+        <div class="bg-card-green rounded-2xl p-6 mb-6">
+            <h2 class="text-elderly-2xl font-semibold text-text-dark mb-4">Patient Overview</h2>
+            <div class="grid grid-cols-1 md:grid-cols-3 gap-4">
+                <div class="bg-white p-4 rounded-xl">
+                    <h4 class="text-elderly-lg font-medium text-text-dark" data-bind="patient.name">John's Status</h4>
+                    <p class="text-elderly-base text-gray-600 mt-1">Last seen: 2 hours ago</p>
+                    <div class="mt-2">
+                        <span class="bg-green-100 text-primary-green px-3 py-1 rounded-full text-elderly-base font-medium">Active</span>
+                    </div>
+                </div>
+                <div class="bg-white p-4 rounded-xl">
+                    <h4 class="text-elderly-lg font-medium text-text-dark">Today's Medicines</h4>
+                    <p class="text-elderly-2xl font-bold text-primary-green" data-bind="stats.medicinesTaken">2/3</p>
+                    <p class="text-elderly-base text-gray-600">Taken</p>
+                </div>
+                <div class="bg-white p-4 rounded-xl">
+                    <h4 class="text-elderly-lg font-medium text-text-dark">Emergency Calls</h4>
+                    <p class="text-elderly-2xl font-bold text-gray-600" data-bind="stats.emergencyCalls">0</p>
+                    <p class="text-elderly-base text-gray-600">This week</p>
+                </div>
+            </div>
+        </div>
+
+        <!-- Main Dashboard Cards -->
+        <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
+            <!-- Medicine Reminders Management -->
+            <button onclick="manageMedicineReminders()" class="bg-white hover:bg-gray-50 rounded-2xl p-8 shadow-lg transition-all duration-200 transform hover:scale-105 text-left">
+                <div class="flex items-center space-x-4 mb-4">
+                    <div class="bg-primary-green p-4 rounded-2xl">
+                        <i class="fas fa-pills text-3xl text-white"></i>
+                    </div>
+                    <div>
+                        <h3 class="text-elderly-xl font-semibold text-text-dark">Medicine Reminders</h3>
+                        <p class="text-elderly-base text-gray-600">Set medicine time & instructions</p>
+                    </div>
+                </div>
+            </button>
+
+            <!-- Appointment Scheduler -->
+            <button onclick="manageAppointments()" class="bg-white hover:bg-gray-50 rounded-2xl p-8 shadow-lg transition-all duration-200 transform hover:scale-105 text-left">
+                <div class="flex items-center space-x-4 mb-4">
+                    <div class="bg-blue-600 p-4 rounded-2xl">
+                        <i class="fas fa-calendar-alt text-3xl text-white"></i>
+                    </div>
+                    <div>
+                        <h3 class="text-elderly-xl font-semibold text-text-dark">Appointment Scheduler</h3>
+                        <p class="text-elderly-base text-gray-600">Schedule & manage doctor visits</p>
+                    </div>
+                </div>
+            </button>
+
+            <!-- Expiry Manager -->
+            <button onclick="manageExpiry()" class="bg-white hover:bg-gray-50 rounded-2xl p-8 shadow-lg transition-all duration-200 transform hover:scale-105 text-left">
+                <div class="flex items-center space-x-4 mb-4">
+                    <div class="bg-warning-yellow p-4 rounded-2xl">
+                        <i class="fas fa-exclamation-triangle text-3xl text-white"></i>
+                    </div>
+                    <div>
+                        <h3 class="text-elderly-xl font-semibold text-text-dark">Expiry Manager</h3>
+                        <p class="text-elderly-base text-gray-600">Upload or update medicine info</p>
+                    </div>
+                </div>
+            </button>
+
+            <!-- Patient Health Log -->
+            <button onclick="viewHealthLog()" class="bg-white hover:bg-gray-50 rounded-2xl p-8 shadow-lg transition-all duration-200 transform hover:scale-105 text-left">
+                <div class="flex items-center space-x-4 mb-4">
+                    <div class="bg-purple-600 p-4 rounded-2xl">
+                        <i class="fas fa-eye text-3xl text-white"></i>
+                    </div>
+                    <div>
+                        <h3 class="text-elderly-xl font-semibold text-text-dark">Patient Health Log</h3>
+                        <p class="text-elderly-base text-gray-600">See if tablets taken or skipped</p>
+                    </div>
+                </div>
+            </button>
+
+            <!-- Emergency Calls History -->
+            <button onclick="viewEmergencyHistory()" class="bg-white hover:bg-gray-50 rounded-2xl p-8 shadow-lg transition-all duration-200 transform hover:scale-105 text-left">
+                <div class="flex items-center space-x-4 mb-4">
+                    <div class="bg-emergency-red p-4 rounded-2xl">
+                        <i class="fas fa-phone text-3xl text-white"></i>
+                    </div>
+                    <div>
+                        <h3 class="text-elderly-xl font-semibold text-text-dark">Emergency Calls History</h3>
+                        <p class="text-elderly-base text-gray-600">See recent emergency taps</p>
+                    </div>
+                </div>
+            </button>
+
+            <!-- Add Patient -->
+            <button onclick="addPatient()" class="bg-white hover:bg-gray-50 rounded-2xl p-8 shadow-lg transition-all duration-200 transform hover:scale-105 text-left border-2 border-dashed border-gray-300">
+                <div class="flex items-center space-x-4 mb-4">
+                    <div class="bg-gray-400 p-4 rounded-2xl">
+                        <i class="fas fa-plus text-3xl text-white"></i>
+                    </div>
+                    <div>
+                        <h3 class="text-elderly-xl font-semibold text-text-dark">Add Patient</h3>
+                        <p class="text-elderly-base text-gray-600">Connect with a new patient</p>
+                    </div>
+                </div>
+            </button>
+        </div>
+    </div>
+</div>
+<!-- @END_COMPONENT: CaretakerDashboard -->
+
+<!-- Voice Reminder Modal -->
+<!-- @COMPONENT: VoiceReminderModal -->
+<div id="voiceReminderModal" class="hidden fixed inset-0 bg-black bg-opacity-75 flex items-center justify-center z-50" data-modal="true">
+    <div class="bg-white rounded-3xl p-8 max-w-md w-full mx-4 text-center">
+        <div class="bg-primary-green p-4 rounded-full inline-block mb-4 animate-pulse">
+            <i class="fas fa-volume-up text-4xl text-white"></i>
+        </div>
+        <h3 class="text-elderly-2xl font-bold text-text-dark mb-4">Medicine Reminder</h3>
+        <!-- @FUNCTIONALITY: This should use Google Text-to-Speech API to speak the message -->
+        <p class="text-elderly-xl text-gray-700 mb-6" data-bind="voiceMessage">"Please take Paracetamol, blue color tablet now."</p>
+        <div class="flex space-x-4">
+            <button onclick="closeMedicineReminder()" data-event="click:handleMedicineTaken" class="flex-1 bg-primary-green hover:bg-green-600 text-white py-4 px-6 rounded-xl text-elderly-xl font-semibold">
+                ✓ Taken
+            </button>
+            <button onclick="snoozeMedicineReminder()" data-event="click:handleMedicineSnooze" class="flex-1 bg-gray-300 hover:bg-gray-400 text-text-dark py-4 px-6 rounded-xl text-elderly-xl font-semibold">
+                Snooze 5min
+            </button>
+        </div>
+    </div>
+</div>
+<!-- @END_COMPONENT: VoiceReminderModal -->
+
+<style>
+    .pulse-animation {
+        animation: pulse 2s infinite;
+    }
+    
+    @keyframes pulse {
+        0% { box-shadow: 0 0 0 0 rgba(244, 67, 54, 0.7); }
+        70% { box-shadow: 0 0 0 10px rgba(244, 67, 54, 0); }
+        100% { box-shadow: 0 0 0 0 rgba(244, 67, 54, 0); }
+    }
+
+    /* High contrast for elderly users */
+    input:focus, select:focus, button:focus {
+        outline: 3px solid #4CAF50;
+        outline-offset: 2px;
+    }
+
+    /* Larger touch targets for mobile */
+    @media (max-width: 768px) {
+        button, input, select {
+            min-height: 60px;
+        }
+    }
+</style>
+
+<script>
+// TODO: Implement business logic, API calls, and state management
+// TODO: Integrate Google Text-to-Speech API for voice reminders
+// TODO: Implement Firebase Cloud Messaging for push notifications
+// TODO: Add SQLite database integration with SQLAlchemy
+
+(function() {
+    'use strict';
+    
+    // Application state
+    let currentView = 'loginSelection';
+    let currentUser = null;
+    let medicineReminders = [];
+    let appointments = [];
+    
+    // Navigation functions
+    window.showLoginSelection = function() {
+        hideAllViews();
+        document.getElementById('loginSelection').classList.remove('hidden');
+        currentView = 'loginSelection';
+    };
+    
+    window.showPatientLogin = function() {
+        hideAllViews();
+        document.getElementById('patientLogin').classList.remove('hidden');
+        currentView = 'patientLogin';
+    };
+    
+    window.showCaretakerLogin = function() {
+        hideAllViews();
+        document.getElementById('caretakerLogin').classList.remove('hidden');
+        currentView = 'caretakerLogin';
+    };
+    
+    window.showCreateAccount = function() {
+        hideAllViews();
+        document.getElementById('createAccount').classList.remove('hidden');
+        currentView = 'createAccount';
+    };
+    
+    window.patientDashboard = function() {
+        hideAllViews();
+        document.getElementById('patientDashboard').classList.remove('hidden');
+        currentView = 'patientDashboard';
+        // TODO: Initialize voice instructions for patient
+        announceWelcome();
+    };
+    
+    window.caretakerDashboard = function() {
+        hideAllViews();
+        document.getElementById('caretakerDashboard').classList.remove('hidden');
+        currentView = 'caretakerDashboard';
+    };
+    
+    window.showMedicineReminders = function() {
+        hideAllViews();
+        document.getElementById('medicineReminders').classList.remove('hidden');
+        currentView = 'medicineReminders';
+    };
+    
+    window.showExpiryTracker = function() {
+        hideAllViews();
+        document.getElementById('expiryTracker').classList.remove('hidden');
+        currentView = 'expiryTracker';
+    };
+    
+    window.showAppointments = function() {
+        hideAllViews();
+        document.getElementById('appointments').classList.remove('hidden');
+        currentView = 'appointments';
+    };
+    
+    window.showHealthTips = function() {
+        hideAllViews();
+        document.getElementById('healthTips').classList.remove('hidden');
+        currentView = 'healthTips';
+    };
+    
+    // Medicine reminder functions
+    window.markMedicineTaken = function(medicineId) {
+        // TODO: Update database with medicine taken status
+        // TODO: Send update to caretaker dashboard
+        console.log('Medicine marked as taken:', medicineId);
+    };
+    
+    window.markMedicineSkipped = function(medicineId) {
+        // TODO: Update database with medicine skipped status
+        // TODO: Send alert to caretaker
+        console.log('Medicine marked as skipped:', medicineId);
+    };
+    
+    // Emergency functions
+    window.handleEmergencyCall = function() {
+        // TODO: Implement emergency calling functionality
+        // TODO: Call both caretaker and ambulance
+        alert('Emergency call initiated! Calling caretaker and ambulance...');
+        console.log('Emergency call initiated');
+    };
+    
+    // Voice reminder functions
+    window.showVoiceReminder = function(message) {
+        document.getElementById('voiceReminderModal').classList.remove('hidden');
+        // TODO: Use Google Text-to-Speech API to speak the message
+        speakMessage(message);
+    };
+    
+    window.closeMedicineReminder = function() {
+        document.getElementById('voiceReminderModal').classList.add('hidden');
+        // TODO: Mark medicine as taken and update database
+    };
+    
+    window.snoozeMedicineReminder = function() {
+        document.getElementById('voiceReminderModal').classList.add('hidden');
+        // TODO: Set 5-minute snooze timer for reminder
+        setTimeout(() => {
+            showVoiceReminder("Did you take your medicine?");
+        }, 300000); // 5 minutes
+    };
+    
+    // Voice functions
+    function announceWelcome() {
+        // TODO: Implement Google Text-to-Speech integration
+        const welcomeMessage = "Welcome to MediAssist. I will help you with your medicines today.";
+        speakMessage(welcomeMessage);
+    }
+    
+    function speakMessage(message) {
+        // TODO: Replace with Google Text-to-Speech API integration
+        if ('speechSynthesis' in window) {
+            const utterance = new SpeechSynthesisUtterance(message);
+            utterance.rate = 0.8; // Slower for elderly users
+            utterance.volume = 1.0;
+            speechSynthesis.speak(utterance);
+        }
+    }
+    
+    // Utility functions
+    function hideAllViews() {
+        const views = [
+            'loginSelection', 'patientLogin', 'caretakerLogin', 'createAccount',
+            'patientDashboard', 'caretakerDashboard', 'medicineReminders',
+            'expiryTracker', 'appointments', 'healthTips'
+        ];
+        views.forEach(viewId => {
+            document.getElementById(viewId).classList.add('hidden');
+        });
+    }
+    
+    // Simulate medicine reminder notifications
+    function simulateMedicineReminders() {
+        // TODO: Replace with real-time database notifications
+        const now = new Date();
+        const reminderTimes = ['08:00', '12:00', '18:00'];
+        
+        reminderTimes.forEach(time => {
+            const [hours, minutes] = time.split(':');
+            const reminderTime = new Date();
+            reminderTime.setHours(parseInt(hours), parseInt(minutes), 0, 0);
+            
+            if (now.getTime() >= reminderTime.getTime()) {
+                // Show reminder 5 minutes after scheduled time if not taken
+                setTimeout(() => {
+                    if (currentView === 'patientDashboard') {
+                        showVoiceReminder(`Please take your ${time} medicine now.`);
+                    }
+                }, 300000); // 5 minutes delay
+            }
+        });
+    }
+    
+    // Initialize application
+    document.addEventListener('DOMContentLoaded', function() {
+        // TODO: Check for existing authentication
+        // TODO: Initialize database connections
+        // TODO: Set up Firebase Cloud Messaging
+        
+        // Start medicine reminder checking
+        simulateMedicineReminders();
+        
+        // Set up periodic reminder checks
+        setInterval(simulateMedicineReminders, 60000); // Check every minute
+        
+        console.log('MediAssist application initialized');
+    });
+    
+    // Caretaker management functions (placeholders)
+    window.manageMedicineReminders = function() {
+        alert('Medicine Reminders Management - Feature to be implemented');
+    };
+    
+    window.manageAppointments = function() {
+        alert('Appointment Management - Feature to be implemented');
+    };
+    
+    window.manageExpiry = function() {
+        alert('Medicine Expiry Management - Feature to be implemented');
+    };
+    
+    window.viewHealthLog = function() {
+        alert('Patient Health Log - Feature to be implemented');
+    };
+    
+    window.viewEmergencyHistory = function() {
+        alert('Emergency Call History - Feature to be implemented');
+    };
+    
+    window.addPatient = function() {
+        alert('Add Patient - Feature to be implemented');
+    };
+})();
+</script>
+
+</body>
+</html>

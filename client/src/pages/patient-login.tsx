@@ -25,6 +25,7 @@ export default function PatientLogin() {
     onSuccess: (user) => {
       if (user.userType === "patient") {
         login(user);
+        navigate("/patient-dashboard");  // ✅ now it goes to the correct place
       } else {
         toast({
           title: "Error",
@@ -32,7 +33,7 @@ export default function PatientLogin() {
           variant: "destructive",
         });
       }
-    },
+    },    
     onError: () => {
       toast({
         title: "Login Failed",
